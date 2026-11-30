@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'sowjanyagd00'
-        DOCKER_CREDENTIALS = 'dockerhub_credentials'
+        DOCKER_CREDENTIALS = 'docker_credentials'
     }
 
     stages {
@@ -32,7 +32,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub_credentials',
+                        credentialsId: 'docker_credentials',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )
